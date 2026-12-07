@@ -17,7 +17,6 @@ RUN CGO_ENABLED=0 go build -o /out/kawaa-api ./cmd/api && \
     CGO_ENABLED=0 go build -o /out/kawaa-migrate ./cmd/migrate
 
 FROM nginx:alpine
-RUN apk add --no-cache ca-certificates postgresql-client
 WORKDIR /app
 COPY --from=api-builder /out/kawaa-api /app/kawaa-api
 COPY --from=api-builder /out/kawaa-migrate /app/kawaa-migrate
