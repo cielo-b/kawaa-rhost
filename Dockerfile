@@ -1,6 +1,7 @@
 FROM node:22-alpine AS web-builder
+ENV NODE_OPTIONS="--dns-result-order=ipv4first"
 WORKDIR /web
-RUN npm install -g pnpm@10
+RUN npm install -g pnpm@10 --fetch-timeout=30000
 COPY kawa-web/package.json kawa-web/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY kawa-web/ ./
