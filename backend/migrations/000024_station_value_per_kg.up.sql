@@ -1,0 +1,14 @@
+-- What a kilo weighed at the washing station accounts for, in one season.
+--
+-- An agent is given the cooperative's cash to buy coffee with. This is the
+-- other side of that: each kilo of their loads that the washing station weighs
+-- accounts for a fixed amount of it, so the cooperative can see how much of the
+-- money used is matched by coffee that arrived:
+--
+--   still to explain = cooperative money used - station kg x this value
+--
+-- One value per season, the same for every agent. It is worked out when read,
+-- from the station's weights, so changing it restates the whole season; every
+-- change is in the audit log with its reason. It changes nothing about cash in
+-- hand, commission or what the cooperative owes an agent. NULL: not set.
+ALTER TABLE coffee_sessions ADD COLUMN station_value_per_kg numeric(12, 2) CHECK (station_value_per_kg > 0);

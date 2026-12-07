@@ -1,0 +1,10 @@
+DELETE FROM role_permissions WHERE permission_code = 'grade.manage';
+DELETE FROM permissions WHERE code = 'grade.manage';
+DROP TABLE IF EXISTS transport_rates;
+DROP TABLE IF EXISTS coffee_prices;
+DROP TABLE IF EXISTS reference_prices;
+DROP TABLE IF EXISTS session_events;
+DROP TABLE IF EXISTS session_sites;
+DROP TABLE IF EXISTS coffee_sessions;
+DROP TABLE IF EXISTS coffee_grades;
+DROP TABLE IF EXISTS coffee_types;

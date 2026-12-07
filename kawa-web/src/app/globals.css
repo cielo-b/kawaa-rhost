@@ -1,0 +1,90 @@
+/*
+ * Global styles and the design tokens every component uses.
+ *
+ * The palette matches the Kawaa field app (kawaa-mobile/src/ui/theme.ts):
+ * coffee-leaf green on white, dark-green text, a ripe-cherry red accent.
+ * Tailwind v4 reads these from @theme, so the tokens below become utilities
+ * such as bg-brand, text-ink and border-line.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #14361f;
+  --color-muted: #56685a;
+  --color-line: #d3e6d7;
+  --color-brand: #2e6b3a;
+  --color-brand-dark: #1e4a27;
+  --color-brand-soft: #e3f0e4;
+  --color-accent: #b5402f;
+  --color-accent-soft: #f9e4df;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fff3d3;
+  --color-ok: #1e6b2c;
+  --color-ok-soft: #e3f2e5;
+  --color-info: #24527a;
+  --color-info-soft: #e5eff8;
+
+  /* One pair per role pill: a pale background and a dark text, each above 4.5:1 for WCAG AA. */
+  --color-role-1: #ece7fb;
+  --color-role-1-ink: #4a2f8f;
+  --color-role-2: #dff3f1;
+  --color-role-2-ink: #14605a;
+  --color-role-3: #fff0d6;
+  --color-role-3-ink: #7a4a00;
+  --color-role-4: #fbe5ee;
+  --color-role-4-ink: #8e2450;
+  --color-role-5: #e0eefb;
+  --color-role-5-ink: #1f4f80;
+  --color-role-6: #eef3d6;
+  --color-role-6-ink: #4d5d10;
+
+  --radius-card: 0.875rem;
+  --radius-field: 0.625rem;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* One visible focus style everywhere, for keyboard users (WCAG 2.4.7). */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  /* Honour a reduced-motion preference for the few transitions we use. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Printing, and saving as PDF: wide tables need the page on its side, and tints should come out. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    print-color-adjust: exact;
+  }
+
+  section dl > div,
+  tr {
+    break-inside: avoid;
+  }
+}

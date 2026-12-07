@@ -1,0 +1,7 @@
+# Build output
+.next/
+out/
+
+# Generated from the OpenAPI contract by `pnpm run codegen`. Formatting it would
+# mean every regeneration produced a diff against the formatter.
+src/lib/api-types.ts
